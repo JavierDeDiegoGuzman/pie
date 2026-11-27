@@ -75,8 +75,9 @@ First public release.
 - "Model-visible means logged": every model request records its system prompt and tools.
 - `steer` and `followUp` inputs, model selection per session, live stream of events and
   text deltas.
-- Effect workflows (`Activity`, `DurableDeferred`, `DurableClock`) journaled in the same
-  database.
+- Effect workflows (`Activity`, `DurableDeferred`, `DurableClock`) in the same database, on
+  Effect's own engine (`ClusterWorkflowEngine` on a `SingleRunner`). The `LogWorkflowEngine`
+  export is now `WorkflowEngine`, and the `pie_workflow` table is gone.
 
 ### Plugins
 

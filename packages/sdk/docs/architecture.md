@@ -42,7 +42,7 @@ runs resume from the log. A program can let its agent do it:
 | `pie_events` | The whole session, as a tree: core and extension events |
 | `pie_sessions` | cwd, initial model and leaf of the current branch |
 | `pie_cursors` | How far each reaction has processed in each session |
-| `pie_workflow` | Journal of the Effect workflows: executions, activities, deferreds, clocks, results |
+| `cluster_messages`, `cluster_replies` | Effect's workflow engine (effect/cluster): executions, activities, deferreds, clocks and results, as messages and their replies |
 | `pie_attachments` | Files attached to messages: hash, type, size and the name of the file in the attachments store (by default `attachments/` next to the database; the events reference the hash) |
 
 Streaming deltas are never stored: they go through `session.live`. Extension

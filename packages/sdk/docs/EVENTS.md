@@ -113,13 +113,14 @@ around it: it is a barrier for the normal path, not a sandbox).
 [`examples/app`](https://github.com/JavierDeDiegoGuzman/pie/tree/main/examples/app)
 is a complete example.
 
-## Effect workflows on the same database (`core/LogWorkflowEngine.ts`)
+## Effect workflows on the same database (`core/WorkflowEngine.ts`)
 
 For multi-step processes written as code (`Activity`, `DurableDeferred`,
-`DurableClock`): it is Effect's in-memory engine plus a journal
-(`pie_workflow`) of executions, activity results, deferreds, clocks and final
-results. Registering a workflow resumes its pending executions; a clock keeps
-its original time across a restart.
+`DurableClock`). Pie has no engine of its own: it is effect/cluster's
+`ClusterWorkflowEngine` on a `SingleRunner`, which stores its messages and
+replies (`cluster_messages`, `cluster_replies`) in Pie's database.
+Registering a workflow resumes its pending executions; a clock keeps its
+original time across a restart.
 
 ## Known limits
 

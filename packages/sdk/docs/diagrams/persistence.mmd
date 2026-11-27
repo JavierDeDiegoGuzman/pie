@@ -20,10 +20,20 @@ erDiagram
     text session_id PK
     int seq
   }
-  pie_workflow {
-    text id PK
-    text kind "execution|activity|deferred|clock|result"
-    json data
+  cluster_messages {
+    text message_id PK
+    text entity_type
+    text entity_id
+    text tag
+    text payload
+    int deliver_at
+    bool processed
+  }
+  cluster_replies {
+    int id PK
+    int request_id FK
+    int kind
+    text payload
   }
   pie_attachments {
     text hash PK "sha256 of the bytes"

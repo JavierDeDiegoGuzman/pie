@@ -17,7 +17,7 @@ import type * as Agent from "./core/Agent.ts"
 import * as Core from "./core/Core.ts"
 import { Events, type PieEvent } from "./core/Events.ts"
 import { type Blob, EventLog, type LogEvent, type SessionInfo, type SessionNotFound } from "./core/Log.ts"
-import * as LogWorkflowEngine from "./core/LogWorkflowEngine.ts"
+import * as WorkflowEngine from "./core/WorkflowEngine.ts"
 import * as Plugin from "./core/Plugin.ts"
 import { foldProjection, PluginHost } from "./core/PluginHost.ts"
 import { Registries } from "./core/Registry.ts"
@@ -225,7 +225,7 @@ export const layer = (options: LayerOptions = {}) => {
 
   return Layer.effect(Pie, make).pipe(
     Layer.provideMerge(startup),
-    Layer.provideMerge(LogWorkflowEngine.layer),
+    Layer.provideMerge(WorkflowEngine.layer),
     Layer.provideMerge(Layer.effect(Runtime, Runtime.make)),
     Layer.provideMerge(Core.layer),
     Layer.provideMerge(base),

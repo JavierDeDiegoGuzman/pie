@@ -20,7 +20,7 @@ passed in code. The data model is in [EVENTS.md](EVENTS.md).
 | Runtime: the tick, command execution, reactions, draining | `core/Runtime.ts` |
 | `PluginHost`: loads each extension in its own `Scope` | `core/PluginHost.ts`, `core/Core.ts` |
 | Registries: tools, models, prompt, hooks, event types, projections, reactions | `core/Registry.ts`, `core/State.ts` |
-| Effect workflow engine on the database | `core/LogWorkflowEngine.ts` |
+| Effect's workflow engine (effect/cluster) on the database | `core/WorkflowEngine.ts` |
 | Storage: SQLite opened exclusively (one process per database), or memory | `core/Storage.ts` |
 | Live events, in-memory abort | `core/Events.ts`, `core/AbortSignals.ts` |
 | Public API and the SDK guard | `Pie.ts` |
